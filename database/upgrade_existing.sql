@@ -1,0 +1,18 @@
+USE student_db;
+
+ALTER TABLE students
+    ADD COLUMN email VARCHAR(190) DEFAULT NULL UNIQUE,
+    ADD COLUMN password_hash VARCHAR(255) DEFAULT NULL,
+    ADD COLUMN school_level ENUM('High School', 'Senior High', 'College') DEFAULT NULL,
+    ADD COLUMN grade_level TINYINT UNSIGNED DEFAULT NULL,
+    ADD COLUMN course VARCHAR(120) DEFAULT NULL,
+    ADD COLUMN section CHAR(1) DEFAULT NULL,
+    ADD COLUMN approval_status ENUM('pending', 'approved', 'declined') NOT NULL DEFAULT 'approved',
+    ADD COLUMN decline_reason VARCHAR(255) DEFAULT NULL;
+
+CREATE TABLE IF NOT EXISTS admins (
+    id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    email VARCHAR(190) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
